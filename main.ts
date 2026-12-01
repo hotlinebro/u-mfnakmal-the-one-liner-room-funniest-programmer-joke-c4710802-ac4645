@@ -42,6 +42,9 @@ function main(): void {
   if (written.length > 140 || written.trim().length === 0) {
     throw new Error("self-check failed: entry fails the 1-140 character gate");
   }
+  if (written.includes("\n") || written !== JOKE) {
+    throw new Error("self-check failed: entry must be exactly one line, the JOKE constant");
+  }
   console.log(`wrote ${text.length} characters to ${OUTPUT_PATH}`);
   console.log(text);
 }
